@@ -1,20 +1,285 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, ScrollView } from 'react-native'
+import React from 'react'
+import { FontAwesome } from '@expo/vector-icons'
+import { Image } from 'expo-image'
+
+const COLOR_PRINCIPAL="#e57373"
+const COLOR_PRINCIPAL_ACENTUADO ="#C62828"
+const COLOR_NEUTRO= "#fdecec"
+const FONDO_GLOBAL = "#fff5f5"
+const TEXTO_PRINCIPAL ="#2e2d2d"
+const BOTON_ACTIVO = "#f2c94c"
+const BOTON_PAGO = "#d32f2f"
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
-  );
+    <ScrollView style={styles.container}>
+      <View style={styles.content}>
+        {/* Header */}
+        <View style={styles.header}>
+          <Text style={styles.headerText}>Hola, Hermenegildo</Text>
+          <Image
+            source={require('./assets/avatar.png')}
+            style={styles.avatar}
+            contentFit="cover"
+          />
+        </View>
+
+        {/* Artículo Seleccionado */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Artículo Seleccionado</Text>
+
+          <View style={styles.productCard}>
+            <Image
+              source={require('./assets/movil.jpg')}
+              style={styles.productImage}
+              contentFit="cover"
+            />
+
+            <View style={styles.productInfo}>
+              <Text style={styles.productTitle}>Smarthphone Samsung 5G</Text>
+
+              <View style={styles.productDetails}>
+                <View style={styles.detailRow}>
+                  <FontAwesome name="check-circle" size={18} color={TEXTO_PRINCIPAL} />
+                  <Text style={styles.detailText}>Precio: 100€</Text>
+                </View>
+                <View style={styles.detailRow}>
+                  <FontAwesome name="check-circle" size={18} color={TEXTO_PRINCIPAL} />
+                  <Text style={styles.detailText}>Snapdragon 8 Elite</Text>
+                </View>
+                <View style={styles.detailRow}>
+                  <FontAwesome name="check-circle" size={18} color={TEXTO_PRINCIPAL} />
+                  <Text style={styles.detailText}>16GB Ram</Text>
+                </View>
+              </View>
+
+              <View style={styles.modelButtons}>
+                <View style={styles.modelButton}>
+                  <Text style={styles.modelButtonText}>Básico</Text>
+                </View>
+                <View style={styles.modelButton}>
+                  <Text style={styles.modelButtonText}>Medio</Text>
+                </View>
+                <View style={styles.modelButtonActive}>
+                  <Text style={styles.modelButtonText}>Ultra</Text>
+                </View>
+              </View>
+            </View>
+          </View>
+        </View>
+
+        {/* Selecciona Proveedor */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Selecciona Proveedor</Text>
+
+          <View style={styles.providerGrid}>
+            <View style={styles.providerButton}>
+              <Text style={styles.providerText}>Amazon</Text>
+            </View>
+            <View style={styles.providerButtonActive}>
+              <Text style={styles.providerText}>JD</Text>
+            </View>
+            <View style={styles.providerButton}>
+              <Text style={styles.providerText}>Mediamarkt</Text>
+            </View>
+            <View style={styles.providerButton}>
+              <Text style={styles.providerText}>Ali Express</Text>
+            </View>
+            <View style={styles.providerButton}>
+              <Text style={styles.providerText}>eBay</Text>
+            </View>
+            <View style={styles.providerButton}>
+              <Text style={styles.providerText}>PC Comp</Text>
+            </View>
+          </View>
+        </View>
+
+        {/* Selecciona Método de Pago */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Selecciona Método de Pago</Text>
+
+          <View style={styles.paymentButtons}>
+            <View style={styles.paymentButtonCardActive}>
+              <FontAwesome name="credit-card" size={40} color="#fff" />
+              <Text style={styles.paymentButtonText}>Tarjeta</Text>
+            </View>
+
+            <View style={styles.paymentButtonPaypal}>
+              <FontAwesome name="cc-paypal" size={40} color="#fff" />
+              <Text style={styles.paymentButtonText}>Paypal</Text>
+            </View>
+          </View>
+        </View>
+
+        {/* Botón Realizar Pago */}
+        <View style={styles.payButton}>
+          <Text style={styles.payButtonText}>Realizar Pago</Text>
+        </View>
+      </View>
+    </ScrollView>
+  )
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: FONDO_GLOBAL,
+  },
+  content: {
+    flex: 1,
+    padding: 20,
+    paddingTop: 50,
+  },
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 25,
+  },
+  headerText: {
+    fontSize: 26,
+    fontWeight: 'bold',
+    color: TEXTO_PRINCIPAL,
+  },
+  avatar: {
+    width: 55,
+    height: 55,
+    borderRadius: 28,
+    backgroundColor: '#ffffff',
+  },
+  section: {
+    marginBottom: 25,
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: TEXTO_PRINCIPAL,
+    marginBottom: 12,
+  },
+  productCard: {
+    flexDirection: 'row',
+    gap: 15,
+  },
+  productImage: {
+    width: 150,
+    height: 190,
+    borderRadius: 15,
+  },
+  productInfo: {
+    flex: 1,
+    justifyContent: 'space-between',
+  },
+  productTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: TEXTO_PRINCIPAL,
+    marginBottom: 8,
+  },
+  productDetails: {
+    gap: 6,
+  },
+  detailRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  detailText: {
+    fontSize: 14,
+    color: TEXTO_PRINCIPAL,
+  },
+  modelButtons: {
+    flexDirection: 'row',
+    gap: 8,
+    marginTop: 8,
+  },
+  modelButton: {
+    flex: 1,
+    backgroundColor: COLOR_PRINCIPAL,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  modelButtonActive: {
+    flex: 1,
+    backgroundColor: COLOR_PRINCIPAL_ACENTUADO,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  modelButtonText: {
+    color: '#ffffff',
+    fontSize: 13,
+    fontWeight: '600',
+  },
+  providerGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 12,
+  },
+  providerButton: {
+    width: '30.5%',
+    backgroundColor: COLOR_NEUTRO,
+    paddingVertical: 16,
+    borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
   },
-});
+  providerButtonActive: {
+    width: '30.5%',
+    backgroundColor: BOTON_ACTIVO,
+    paddingVertical: 16,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  providerText: {
+    fontSize: 15,
+    color: TEXTO_PRINCIPAL,
+    fontWeight: '500',
+  },
+  paymentButtons: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  paymentButtonCardActive: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 12,
+    paddingVertical: 18,
+    borderRadius: 12,
+    backgroundColor: BOTON_PAGO,
+  },
+  paymentButtonPaypal: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 12,
+    paddingVertical: 18,
+    borderRadius: 12,
+    backgroundColor: COLOR_PRINCIPAL,
+  },
+  paymentButtonText: {
+    color: '#ffffff',
+    fontSize: 17,
+    fontWeight: '600',
+  },
+  payButton: {
+    backgroundColor: BOTON_PAGO,
+    paddingVertical: 18,
+    borderRadius: 12,
+    alignItems: 'center',
+    marginTop: 8,
+    marginBottom: 30,
+  },
+  payButtonText: {
+    color: '#ffffff',
+    fontSize: 19,
+    fontWeight: 'bold',
+  },
+})
