@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, ScrollView } from 'react-native'
+import { StyleSheet, Text, View, ScrollView, Pressable } from 'react-native'
 import React from 'react'
 import { FontAwesome } from '@expo/vector-icons'
 import { Image } from 'expo-image'
@@ -55,15 +55,24 @@ export default function App() {
               </View>
 
               <View style={styles.modelButtons}>
-                <View style={styles.modelButton}>
+                <Pressable
+                  style={({pressed}) => pressed ? styles.modelButtonPressed : styles.modelButton}
+                  onPress={() => console.log('Básico seleccionado')}
+                >
                   <Text style={styles.modelButtonText}>Básico</Text>
-                </View>
-                <View style={styles.modelButton}>
+                </Pressable>
+                <Pressable
+                  style={({pressed}) => pressed ? styles.modelButtonPressed : styles.modelButton}
+                  onPress={() => console.log('Medio seleccionado')}
+                >
                   <Text style={styles.modelButtonText}>Medio</Text>
-                </View>
-                <View style={styles.modelButtonActive}>
+                </Pressable>
+                <Pressable
+                  style={({pressed}) => pressed ? styles.modelButtonPressed : styles.modelButtonActive}
+                  onPress={() => console.log('Ultra seleccionado')}
+                >
                   <Text style={styles.modelButtonText}>Ultra</Text>
-                </View>
+                </Pressable>
               </View>
             </View>
           </View>
@@ -74,24 +83,42 @@ export default function App() {
           <Text style={styles.sectionTitle}>Selecciona Proveedor</Text>
 
           <View style={styles.providerGrid}>
-            <View style={styles.providerButton}>
+            <Pressable
+              style={({pressed}) => pressed ? styles.providerButtonPressed : styles.providerButton}
+              onPress={() => console.log('Amazon seleccionado')}
+            >
               <Text style={styles.providerText}>Amazon</Text>
-            </View>
-            <View style={styles.providerButtonActive}>
+            </Pressable>
+            <Pressable
+              style={({pressed}) => pressed ? styles.providerButtonPressed : styles.providerButtonActive}
+              onPress={() => console.log('JD seleccionado')}
+            >
               <Text style={styles.providerText}>JD</Text>
-            </View>
-            <View style={styles.providerButton}>
+            </Pressable>
+            <Pressable
+              style={({pressed}) => pressed ? styles.providerButtonPressed : styles.providerButton}
+              onPress={() => console.log('Mediamarkt seleccionado')}
+            >
               <Text style={styles.providerText}>Mediamarkt</Text>
-            </View>
-            <View style={styles.providerButton}>
+            </Pressable>
+            <Pressable
+              style={({pressed}) => pressed ? styles.providerButtonPressed : styles.providerButton}
+              onPress={() => console.log('Ali Express seleccionado')}
+            >
               <Text style={styles.providerText}>Ali Express</Text>
-            </View>
-            <View style={styles.providerButton}>
+            </Pressable>
+            <Pressable
+              style={({pressed}) => pressed ? styles.providerButtonPressed : styles.providerButton}
+              onPress={() => console.log('eBay seleccionado')}
+            >
               <Text style={styles.providerText}>eBay</Text>
-            </View>
-            <View style={styles.providerButton}>
+            </Pressable>
+            <Pressable
+              style={({pressed}) => pressed ? styles.providerButtonPressed : styles.providerButton}
+              onPress={() => console.log('PC Comp seleccionado')}
+            >
               <Text style={styles.providerText}>PC Comp</Text>
-            </View>
+            </Pressable>
           </View>
         </View>
 
@@ -100,22 +127,31 @@ export default function App() {
           <Text style={styles.sectionTitle}>Selecciona Método de Pago</Text>
 
           <View style={styles.paymentButtons}>
-            <View style={styles.paymentButtonCardActive}>
+            <Pressable
+              style={({pressed}) => pressed ? styles.paymentButtonPressed : styles.paymentButtonActive}
+              onPress={() => console.log('Tarjeta seleccionada')}
+            >
               <FontAwesome name="credit-card" size={40} color="#fff" />
               <Text style={styles.paymentButtonText}>Tarjeta</Text>
-            </View>
+            </Pressable>
 
-            <View style={styles.paymentButtonPaypal}>
+            <Pressable
+              style={({pressed}) => pressed ? styles.paymentButtonPressed : styles.paymentButton}
+              onPress={() => console.log('Paypal seleccionado')}
+            >
               <FontAwesome name="cc-paypal" size={40} color="#fff" />
               <Text style={styles.paymentButtonText}>Paypal</Text>
-            </View>
+            </Pressable>
           </View>
         </View>
 
         {/* Botón Realizar Pago */}
-        <View style={styles.payButton}>
+        <Pressable
+          style={({pressed}) => pressed ? styles.payButtonPressed : styles.payButton}
+          onPress={() => console.log('Realizar Pago pulsado')}
+        >
           <Text style={styles.payButtonText}>Realizar Pago</Text>
-        </View>
+        </Pressable>
       </View>
     </ScrollView>
   )
@@ -196,18 +232,27 @@ const styles = StyleSheet.create({
   modelButton: {
     flex: 1,
     backgroundColor: COLOR_PRINCIPAL,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
+    paddingVertical: 6,
+    paddingHorizontal: 8,
     borderRadius: 8,
     alignItems: 'center',
   },
   modelButtonActive: {
     flex: 1,
     backgroundColor: COLOR_PRINCIPAL_ACENTUADO,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
+    paddingVertical: 6,
+    paddingHorizontal: 8,
     borderRadius: 8,
     alignItems: 'center',
+  },
+  modelButtonPressed: {
+    flex: 1,
+    backgroundColor: COLOR_PRINCIPAL_ACENTUADO,
+    paddingVertical: 6,
+    paddingHorizontal: 8,
+    borderRadius: 8,
+    alignItems: 'center',
+    transform: [{ scale: 0.97 }],
   },
   modelButtonText: {
     color: '#ffffff',
@@ -235,6 +280,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  providerButtonPressed: {
+    width: '30.5%',
+    backgroundColor: BOTON_ACTIVO,
+    paddingVertical: 16,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+    transform: [{ scale: 0.97 }],
+  },
   providerText: {
     fontSize: 15,
     color: TEXTO_PRINCIPAL,
@@ -244,25 +298,36 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 12,
   },
-  paymentButtonCardActive: {
+  paymentButton: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 12,
-    paddingVertical: 18,
+    paddingVertical: 15,
+    borderRadius: 12,
+    backgroundColor: COLOR_PRINCIPAL,
+  },
+  paymentButtonActive: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 12,
+    paddingVertical: 15,
     borderRadius: 12,
     backgroundColor: BOTON_PAGO,
   },
-  paymentButtonPaypal: {
+  paymentButtonPressed: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 12,
-    paddingVertical: 18,
+    paddingVertical: 15,
     borderRadius: 12,
-    backgroundColor: COLOR_PRINCIPAL,
+    backgroundColor: BOTON_PAGO,
+    transform: [{ scale: 0.97 }],
   },
   paymentButtonText: {
     color: '#ffffff',
@@ -271,11 +336,20 @@ const styles = StyleSheet.create({
   },
   payButton: {
     backgroundColor: BOTON_PAGO,
-    paddingVertical: 18,
+    paddingVertical: 15,
     borderRadius: 12,
     alignItems: 'center',
     marginTop: 8,
     marginBottom: 30,
+  },
+  payButtonPressed: {
+    backgroundColor: COLOR_PRINCIPAL_ACENTUADO,
+    paddingVertical: 15,
+    borderRadius: 12,
+    alignItems: 'center',
+    marginTop: 8,
+    marginBottom: 30,
+    transform: [{ scale: 0.97 }],
   },
   payButtonText: {
     color: '#ffffff',
