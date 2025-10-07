@@ -1,7 +1,8 @@
-import { StyleSheet, Text, View, ScrollView, Pressable } from 'react-native'
+import { StyleSheet, Text, View, ScrollView, Pressable, Platform } from 'react-native'
 import React from 'react'
 import { FontAwesome } from '@expo/vector-icons'
 import { Image } from 'expo-image'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
 const COLOR_PRINCIPAL="#e57373"
 const COLOR_PRINCIPAL_ACENTUADO ="#C62828"
@@ -13,7 +14,28 @@ const BOTON_PAGO = "#d32f2f"
 
 export default function App() {
   return (
-    <ScrollView style={styles.container}>
+    <>
+    {
+      Platform.OS === 'web' ?
+      (
+        <ScrollView style={styles.container}>
+          {getContenido()}
+        </ScrollView>
+      ):
+      (
+        <SafeAreaView edges={['top', 'bottom']} style={styles.container}>
+          <ScrollView>
+            {getContenido()}
+          </ScrollView>
+        </SafeAreaView>
+      )
+    }
+    </>
+  )
+}
+
+function getContenido() {
+  return (
       <View style={styles.content}>
         {/* Header */}
         <View style={styles.header}>
@@ -153,7 +175,6 @@ export default function App() {
           <Text style={styles.payButtonText}>Realizar Pago</Text>
         </Pressable>
       </View>
-    </ScrollView>
   )
 }
 
@@ -165,7 +186,6 @@ const styles = StyleSheet.create({
   content: {
     flex: 1,
     padding: 20,
-    paddingTop: 50,
   },
   header: {
     flexDirection: 'row',
